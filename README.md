@@ -1,62 +1,40 @@
-# Engineering Assessment
+# 🚀 Engineering Assessment - Items Management System
 
-Welcome, candidate! This project contains **intentional issues** that mimic real‑world scenarios.
-Your task is to refactor, optimize, and fix these problems.
+This project is a full-stack application featuring a React-based frontend and a Node.js/Express backend. It provides an optimized interface for exploring, searching, and managing items with a focus on performance and clean architecture.
 
-## Objectives
+## 🛠 Features
+*   **Full-Stack Search**: Server-side filtering with a responsive UI.
+*   **Optimized Performance**: Integrated memory caching and non-blocking I/O operations.
+*   **Modern UI**: Clean, card-based design with mobile-responsive layouts.
+*   **Scalable Architecture**: Global state management and robust error handling.
 
-### 💻 Frontend (React)
+## 📖 Project Documentation
+The complete record of technical improvements, bug fixes, and architectural decisions can be found in the:
+👉 **[CHANGELOG.md](./CHANGELOG.md)**
 
-1. **Memory Leak**  
-   - `Items.js` leaks memory if the component unmounts before fetch completes. Fix it.
+## 🚀 Quick Start
 
-2. **Pagination & Search**  
-   - Implement paginated list with server‑side search (`q` param). Contribute to both client and server.
+### Prerequisites
+*   **Node.js**: v18.XX
+*   **NPM**: Included with Node.js
 
-3. **Performance**  
-   - The list can grow large. Integrate **virtualization** (e.g., `react-window`) to keep UI smooth.
-
-4. **UI/UX Polish(optional)**  
-   - Feel free to enhance styling, accessibility, and add loading/skeleton states.
-
-### 🔧 Backend (Node.js)
-
-1. **Refactor blocking I/O**  
-   - `src/routes/items.js` uses `fs.readFileSync`. Replace with non‑blocking async operations.
-
-2. **Performance**  
-   - `GET /api/stats` recalculates stats on every request. Cache results, watch file changes, or introduce a smarter strategy.
-
-
-## ⏰ Time Expectation
-
-- Estimated time to complete: **1–2 hours**.
-
-## 📤 Submission
-
-Once completed, submit one of the following:
-
-- **short video** recording your work.
-- **Github Link** where your assessment result were pushed.
-
----
-
-## Quick Start
-
-node version: 18.XX
+### 1. Backend Setup
 ```bash
-nvm install 18
-nvm use 18
-
-# Terminal 1
 cd backend
 npm install
 npm start
+```
+The server will run on http://localhost:4001.
 
-# Terminal 2
+### 2. Frontend Setup
+```
 cd frontend
 npm install
 npm start
 ```
+The application will be available at http://localhost:3000.
 
-> The frontend proxies `/api` requests to `http://localhost:4001`.
+## 🧪 Key Technologies
+*    **Frontend**: React, React Router, Context API.
+*    **Backend**: Node.js, Express, File System (Promises).
+*    **Tooling**: Vite for fast development and building.

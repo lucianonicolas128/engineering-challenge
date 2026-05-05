@@ -1,23 +1,43 @@
 const express = require('express');
-const fs = require('fs');
-const path = require('path');
 const router = express.Router();
-const DATA_PATH = path.join(__dirname, '../../data/items.json');
+const { loadData } = require('./items');
 
-// GET /api/stats
-router.get('/', (req, res, next) => {
-  fs.readFile(DATA_PATH, (err, raw) => {
-    if (err) return next(err);
+let statsCache = null;
 
-    const items = JSON.parse(raw);
-    // Intentional heavy CPU calculation
-    const stats = {
-      total: items.length,
-      averagePrice: items.reduce((acc, cur) => acc + cur.price, 0) / items.length
-    };
+function computeStats(items) {
+  const total = items.length;
+  const averagePrice =
+    total === 0
+      ? 0
+      : items.reduce((acc, cur) => acc + (Number(cur.price) || 0), 0) / total;
 
-    res.json(stats);
-  });
+  return { 
+    total, 
+    averagePrice: Number(averagePrice.toFixed(2)) 
+  };
+}
+
+router.get('/', async (req, res, next) => {
+  try {
+    const items = await loadData();
+
+    if (statsCache) {
+      return res.json({ ...statsCache, cached: true });
+    }
+
+    statsCache = computeStats(items);
+    res.json({ ...statsCache, cached: false });
+
+  } catch (err) {
+    next(err);
+  }
 });
 
-module.exports = router;
+const invalidateStats = () => {
+  statsCache = null;
+};
+
+module.exports = {
+  router,
+  invalidateStats
+};
